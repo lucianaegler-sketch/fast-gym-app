@@ -1,0 +1,7 @@
+# Planilhas originais (conteúdo com direitos reservados à Bia Galletti) —
+# os dados já extraídos estão em dados.js/dados.json, não precisam ir pro
+# repositório público.
+*.xlsx
+
+# Configuração interna de dev tools (não faz parte do app)
+.claude/
