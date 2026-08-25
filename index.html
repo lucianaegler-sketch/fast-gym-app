@@ -21,17 +21,30 @@
 
 <!-- Tela de carregamento inicial -->
 <div id="loadingScreen" class="loading-screen">
-  <div class="loading-mark">
-    <svg viewBox="0 0 64 64" width="52" height="52">
-      <rect x="27" y="27" width="10" height="10" fill="currentColor"/>
-      <rect x="14" y="24" width="7" height="16" fill="currentColor"/>
-      <rect x="8" y="27" width="5" height="10" fill="currentColor"/>
-      <rect x="43" y="24" width="7" height="16" fill="currentColor"/>
-      <rect x="51" y="27" width="5" height="10" fill="currentColor"/>
+  <div class="loading-emblem">
+    <svg class="loading-ring" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="loadingRingGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#2cd696"/>
+          <stop offset="1" stop-color="#62a6ff"/>
+        </linearGradient>
+      </defs>
+      <circle class="loading-ring-track" cx="60" cy="60" r="54"/>
+      <circle class="loading-ring-arc" cx="60" cy="60" r="54"/>
     </svg>
+    <div class="loading-mark">
+      <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+        <rect x="6" y="30" width="52" height="4" rx="2" fill="currentColor" opacity="0.55"/>
+        <rect class="loading-plate loading-plate-out" x="6" y="26" width="5.5" height="12" rx="2.5" fill="currentColor"/>
+        <rect class="loading-plate loading-plate-in" x="14" y="21" width="8" height="22" rx="3" fill="currentColor"/>
+        <rect x="24" y="28.5" width="16" height="7" rx="3.5" fill="currentColor"/>
+        <rect class="loading-plate loading-plate-in" x="42" y="21" width="8" height="22" rx="3" fill="currentColor"/>
+        <rect class="loading-plate loading-plate-out" x="52.5" y="26" width="5.5" height="12" rx="2.5" fill="currentColor"/>
+      </svg>
+    </div>
   </div>
   <p class="loading-title">FAST GYM</p>
-  <div class="loading-spinner" aria-hidden="true"></div>
+  <p class="loading-sub">Strong &amp; Fast 5k</p>
 </div>
 
 <div id="app" hidden>

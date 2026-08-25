@@ -87,6 +87,49 @@ button { font-family: inherit; }
   pointer-events: none;
 }
 
+/* Emblema: o anel de progresso gira em volta da marca do halter.
+   O anel substitui o spinner genérico e repete a linguagem do
+   cronômetro de descanso, que também é um anel. */
+.loading-emblem {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* O SVG fica parado (o gradiente precisa ficar parado junto); quem se move
+   é o arco, que percorre o anel e vai trocando de cor no caminho:
+   verde na parte de cima, azul embaixo — força virando corrida. */
+.loading-ring {
+  position: absolute;
+  inset: 0;
+  width: 120px;
+  height: 120px;
+  transform: rotate(-90deg);
+}
+
+.loading-ring-track,
+.loading-ring-arc {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.loading-ring-track {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.loading-ring-arc {
+  stroke: url(#loadingRingGrad);
+  /* circunferência de r=54 -> 2*pi*54 = 339.3 */
+  stroke-dasharray: 90 250;
+  animation:
+    loading-ring-travel 2.4s linear infinite,
+    loading-ring-draw 2.4s ease-in-out infinite;
+}
+
 .loading-mark {
   width: 84px;
   height: 84px;
@@ -98,6 +141,15 @@ button { font-family: inherit; }
   color: var(--accent, #2cd696);
 }
 
+/* As anilhas "carregam" a barra em sequência, de fora para dentro. */
+.loading-plate {
+  animation: loading-plate-pulse 2.4s ease-in-out infinite;
+  transform-origin: 32px 32px;
+}
+
+.loading-plate-in { animation-delay: 0.12s; }
+.loading-plate-out { animation-delay: 0.28s; }
+
 .loading-title {
   font-size: 15px;
   font-weight: 800;
@@ -106,18 +158,28 @@ button { font-family: inherit; }
   opacity: 0.9;
 }
 
-.loading-spinner {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 3px solid rgba(255, 255, 255, 0.2);
-  border-top-color: #fff;
-  animation: spin 0.8s linear infinite;
-  margin-top: 6px;
+.loading-sub {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: -6px 0 0;
+  opacity: 0.45;
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
+@keyframes loading-ring-travel {
+  to { stroke-dashoffset: -339.3; }
+}
+
+@keyframes loading-ring-draw {
+  0%   { stroke-dasharray: 20 320; }
+  50%  { stroke-dasharray: 150 190; }
+  100% { stroke-dasharray: 20 320; }
+}
+
+@keyframes loading-plate-pulse {
+  0%, 100% { opacity: 0.85; transform: scaleY(1); }
+  50%      { opacity: 1;    transform: scaleY(1.12); }
 }
 
 /* ---------- Topbar ---------- */

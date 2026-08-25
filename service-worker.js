@@ -1,6 +1,6 @@
 /* Service worker do FAST GYM: cacheia o app inteiro para uso 100% offline. */
 
-const CACHE_NAME = "fastgym-cache-v5";
+const CACHE_NAME = "fastgym-cache-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
